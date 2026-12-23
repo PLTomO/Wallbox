@@ -1,0 +1,398 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Добавить станцию GNLT",
+        "menu_options": {
+          "pick_device": "Настроить станцию по Bluetooth (рекомендуется)",
+          "manual": "Станция уже в сети — ввести её номер"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Рядом станция GNLT",
+        "description": "Настроить {name}?"
+      },
+      "pick_device": {
+        "title": "Выберите станцию",
+        "data": {
+          "address": "Станция"
+        }
+      },
+      "wifi": {
+        "title": "Wi-Fi для станции",
+        "description": "Сеть Wi-Fi для станции {name}: 2,4 ГГц, защита WPA2. Сети 5 ГГц, WPA3 и смешанные режимы (WPA/WPA2, WPA2/WPA3) не подойдут. В имени и пароле — только латинские буквы без диакритики, цифры и знаки.",
+        "data": {
+          "ssid": "Имя сети",
+          "password": "Пароль сети",
+          "host": "Адрес Home Assistant в вашей сети",
+          "port": "Порт для станций",
+          "plug_and_charge_off": "Начинать зарядку по команде, а не по подключению кабеля"
+        },
+        "data_description": {
+          "host": "IP-адрес компьютера или сервера с Home Assistant в домашней сети, например 192.168.1.10. Если здесь другой адрес — сотрите его и впишите свой.",
+          "port": "Оставьте 9000.",
+          "plug_and_charge_off": "Рекомендуется. Зарядка начнётся по команде из Home Assistant или по расписанию, а не сразу при подключении кабеля."
+        }
+      },
+      "passport": {
+        "title": "Исполнение станции",
+        "description": "Станция {serial} получила настройки Wi-Fi. Проверьте, что отмечено исполнение вашей станции — число фаз и мощность, как на табличке станции. Если отмечено другое, отметьте своё.",
+        "data": {
+          "preset": "Исполнение станции"
+        }
+      },
+      "enable_ocpp": {
+        "title": "Включите OCPP на станции",
+        "description": "1. Дождитесь значка Wi-Fi на экране станции.\n2. На станции нажмите OK, выберите Wi-Fi, включите OCPP и выйдите из меню.\n3. Нажмите «Подтвердить».\n\nЕсли значок Wi-Fi не появился, закройте окно, проверьте имя и пароль сети и начните заново."
+      },
+      "not_connected": {
+        "title": "Станция пока не подключилась",
+        "description": "Станция {serial} не подключилась за 10 минут. Проверьте:\n• на экране станции есть значок Wi-Fi;\n• на станции включён OCPP;\n• на станции (OK → Wi-Fi) виден адрес {url}.\n\nНажмите «Подтвердить» — станция будет добавлена и подключится, когда появится связь."
+      },
+      "manual": {
+        "title": "Станция уже в сети",
+        "data": {
+          "identity": "Серийный номер",
+          "preset": "Исполнение станции",
+          "port": "Порт для станций"
+        },
+        "data_description": {
+          "identity": "12 цифр, напечатан на корпусе станции.",
+          "port": "Оставьте 9000."
+        }
+      },
+      "manual_address": {
+        "title": "Адрес сервера для станции",
+        "description": "Проверьте, что в адресе ниже — IP-адрес вашего Home Assistant. Если там другой адрес, например ws://172.17.0.2, закройте окно, откройте «Настройки → Система → Сеть», в разделе «Локальная сеть» выключите «Автоматически», впишите http://IP-адрес-компьютера:8123, нажмите «Сохранить» и начните заново.\n\nВ приложении GNLT в настройках OCPP введите:\n\n- адрес сервера: `{url}`\n- ChargeID: `{serial}`\n\nЗатем на станции нажмите OK, выберите Wi-Fi — там будет виден введённый адрес, — включите OCPP и выйдите из меню. Нажмите «Подтвердить»."
+      },
+      "discovery_confirm": {
+        "title": "Подключилась станция {serial}",
+        "description": "Станция {serial} подключилась к Home Assistant. Выберите её исполнение, чтобы добавить.",
+        "data": {
+          "preset": "Исполнение станции"
+        }
+      }
+    },
+    "progress": {
+      "provision": "Записываем настройки в станцию — около полуминуты.",
+      "wait_connect": "Ждём подключения станции — до 10 минут."
+    },
+    "error": {
+      "no_devices": "Станция не найдена. Выключите на станции OCPP, закройте приложение на телефоне, поставьте Bluetooth-адаптер ближе к станции и нажмите «Подтвердить».",
+      "ssid_ascii": "В имени сети станция принимает только латиницу, цифры и знаки. Переименуйте сеть в настройках роутера.",
+      "ssid_long": "Имя сети длиннее 32 символов. Переименуйте сеть в настройках роутера.",
+      "password_ascii": "В пароле станция принимает только латиницу, цифры и знаки. Смените пароль в настройках роутера.",
+      "password_long": "Пароль длиннее 32 символов. Смените пароль в настройках роутера.",
+      "host_ascii": "Введите IP-адрес, например 192.168.1.10.",
+      "host_long": "Адрес слишком длинный.",
+      "host_empty": "Укажите адрес Home Assistant.",
+      "port_busy": "Этот порт занят другой программой. Впишите другой, например 9001.",
+      "serial_invalid": "Серийный номер — это 12 цифр.",
+      "preset_required": "Выберите исполнение станции.",
+      "ble_not_found": "Станция не найдена. Выключите на станции OCPP, закройте приложение на телефоне, поставьте Bluetooth-адаптер ближе к станции и нажмите «Подтвердить».",
+      "ble_connect_failed": "Не удалось подключиться к станции. Выключите на станции OCPP, закройте приложение на телефоне и нажмите «Подтвердить».",
+      "ble_no_answer": "Станция не отвечает. Закройте приложение на телефоне и нажмите «Подтвердить».",
+      "ble_rejected": "Станция не приняла настройки. Нажмите «Подтвердить» ещё раз.",
+      "ble_failed": "Настройка по Bluetooth не удалась. Поставьте Bluetooth-адаптер ближе к станции и нажмите «Подтвердить»."
+    },
+    "abort": {
+      "already_configured": "Эта станция уже добавлена.",
+      "already_in_progress": "Эта станция уже настраивается в другом окне. Закройте это окно. Если в «Обнаружено» есть карточка этой станции, продолжите с неё.",
+      "not_supported": "Это не станция GNLT.",
+      "reprovisioned": "Станция получила новые настройки. Дождитесь значка Wi-Fi на экране станции, нажмите OK, выберите Wi-Fi, включите OCPP и выйдите из меню.",
+      "ble_not_charger": "Это не станция GNLT.",
+      "firmware_too_old": "Это исполнение станции не может работать с Home Assistant по OCPP. Обратитесь к продавцу.",
+      "continue_setup": "Продолжаем настройку."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Charger settings",
+        "data": {
+          "preset": "Charger version",
+          "auto_start": "Start when the cable is connected",
+          "resume_after_power_loss": "Continue charging after a power cut",
+          "meter_interval": "How often the charger sends readings, seconds",
+          "price": "Electricity price",
+          "night_price": "Night price",
+          "night_start": "Night tariff from",
+          "night_end": "Night tariff until",
+          "tariff_mode": "Rodzaj taryfy"
+        },
+        "data_description": {
+          "auto_start": "Home Assistant starts the charge itself when you plug the cable into the car. Cannot be combined with the schedule: turning one on turns the other off.",
+          "resume_after_power_loss": "If the power goes off during charging, Home Assistant resumes charging when the power comes back, if the cable was not unplugged. Works with charger firmware 2.8 and newer.",
+          "price": "Cena 1 kWh w droższej strefie, w walucie Home Assistanta.",
+          "night_price": "Cena 1 kWh w tańszej strefie, w walucie Home Assistanta.",
+          "tariff_mode": "PGE G12w automatycznie rozpoznaje tańsze godziny w dni robocze, weekendy i święta. Wprowadź ceny brutto za 1 kWh dla obu stref."
+        },
+        "description": "Prices are per 1 kWh, in the currency of Home Assistant ({currency})."
+      }
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "1_3_5": "Однофазная 3,5 кВт — 16 А",
+        "1_7": "Однофазная 7 кВт — 32 А",
+        "1_11": "Однофазная 11 кВт — 48 А",
+        "3_11": "Трёхфазная 11 кВт — 3 × 16 А",
+        "3_22": "Трёхфазная 22 кВт — 3 × 32 А"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "available": "Free",
+          "preparing": "Cable connected",
+          "charging": "Charging",
+          "suspendedev": "Paused by the car",
+          "suspendedevse": "Paused by the charger",
+          "finishing": "Charge finished",
+          "reserved": "Reserved",
+          "unavailable": "Out of service",
+          "faulted": "Fault"
+        }
+      },
+      "error": {
+        "name": "Charger message",
+        "state": {
+          "noerror": "No messages",
+          "connectorlockfailure": "Connector lock did not work",
+          "evcommunicationerror": "Charger and car did not agree",
+          "groundfailure": "Charger reported an earthing error",
+          "hightemperature": "Charger overheated",
+          "internalerror": "Internal charger error",
+          "locallistconflict": "Card list mismatch",
+          "othererror": "Other message",
+          "overcurrentfailure": "Current above the limit",
+          "overvoltage": "Mains voltage above normal",
+          "powermeterfailure": "Charger meter error",
+          "powerswitchfailure": "Power relay error",
+          "readerfailure": "Card reader error",
+          "resetfailure": "Charger could not restart",
+          "undervoltage": "Mains voltage below normal",
+          "weaksignal": "Weak Wi-Fi signal"
+        }
+      },
+      "power": {
+        "name": "Power"
+      },
+      "apparent_power": {
+        "name": "Apparent power (U×I)"
+      },
+      "phases_in_use": {
+        "name": "Phases in use"
+      },
+      "current_l1": {
+        "name": "Current L1"
+      },
+      "current_l2": {
+        "name": "Current L2"
+      },
+      "current_l3": {
+        "name": "Current L3"
+      },
+      "voltage_l1": {
+        "name": "Voltage L1"
+      },
+      "voltage_l2": {
+        "name": "Voltage L2"
+      },
+      "voltage_l3": {
+        "name": "Voltage L3"
+      },
+      "session_energy": {
+        "name": "Energy of this charge"
+      },
+      "total_energy": {
+        "name": "Energy total (HA)"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "price_now": {
+        "name": "Price now"
+      },
+      "session_cost": {
+        "name": "Cost of this charge"
+      },
+      "cost_today": {
+        "name": "Cost today"
+      },
+      "cost_month": {
+        "name": "Cost this month"
+      },
+      "energy_today": {
+        "name": "Energy today"
+      },
+      "energy_month": {
+        "name": "Energy this month"
+      },
+      "sessions_month": {
+        "name": "Charges this month"
+      },
+      "last_session": {
+        "name": "Last charge"
+      },
+      "next_start": {
+        "name": "Next scheduled start"
+      },
+      "current_offered": {
+        "name": "Maksymalny prąd oferowany"
+      },
+      "ocpp_configuration_items": {
+        "name": "Liczba parametrów konfiguracji OCPP"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Connected"
+      },
+      "is_charging": {
+        "name": "Charging",
+        "state": {
+          "off": "Not charging",
+          "on": "Charging"
+        }
+      },
+      "cable": {
+        "name": "Cable"
+      },
+      "charging_without_session": {
+        "name": "Charging started by the charger itself",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
+      },
+      "empty_session": {
+        "name": "The car did not start charging",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
+      },
+      "out_of_service": {
+        "name": "Connector out of service",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
+      }
+    },
+    "number": {
+      "current_limit": {
+        "name": "Current limit"
+      }
+    },
+    "switch": {
+      "charging": {
+        "name": "Charging",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "auto_start": {
+        "name": "Start when the cable is connected"
+      },
+      "resume_after_power_loss": {
+        "name": "Continue after a power cut"
+      },
+      "plug_and_charge": {
+        "name": "Plug and charge"
+      },
+      "schedule": {
+        "name": "Charge by schedule"
+      },
+      "schedule_stop_at_end": {
+        "name": "Stop at the end of the schedule"
+      }
+    },
+    "button": {
+      "restart": {
+        "name": "Restart"
+      },
+      "refresh": {
+        "name": "Refresh readings"
+      },
+      "force_stop": {
+        "name": "Interrupt charging"
+      },
+      "read_ocpp_configuration": {
+        "name": "Odczytaj konfigurację OCPP"
+      },
+      "request_meter_values": {
+        "name": "Pobierz pomiary OCPP"
+      },
+      "enable_current_offered": {
+        "name": "Włącz raportowanie Current.Offered"
+      }
+    },
+    "time": {
+      "schedule_start": {
+        "name": "Schedule: start time"
+      },
+      "schedule_end": {
+        "name": "Schedule: stop time"
+      }
+    },
+    "select": {
+      "schedule_days": {
+        "name": "Schedule: days",
+        "state": {
+          "all": "Every day",
+          "weekdays": "Weekdays",
+          "weekends": "Weekends"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Станция не подключена к Home Assistant."
+    },
+    "no_answer": {
+      "message": "Станция не ответила вовремя. Повторите."
+    },
+    "call_error": {
+      "message": "Станция не смогла выполнить команду."
+    },
+    "rejected": {
+      "message": "Станция не приняла команду."
+    },
+    "start_rejected": {
+      "message": "Станция не приняла запуск. Если кабель давно в машине — разбудите машину (например, откройте дверь) или выньте кабель, вставьте снова и запустите."
+    },
+    "current_out_of_range": {
+      "message": "Ток должен быть в пределах {detail} А."
+    },
+    "already_charging": {
+      "message": "Зарядка уже идёт."
+    },
+    "unavailable": {
+      "message": "Станция сейчас не может заряжать."
+    },
+    "faulted": {
+      "message": "Станция сообщает об ошибке ({detail}) и не может заряжать. Выньте кабель из машины и вставьте снова. Если ошибка не исчезла, нажмите «Перезагрузить» на странице станции."
+    },
+    "no_session": {
+      "message": "Эту зарядку начала сама станция, и обычной командой её не остановить. Нажмите «Прервать зарядку» или выньте кабель."
+    },
+    "nothing_to_interrupt": {
+      "message": "Прерывать нечего. Обычная зарядка останавливается переключателем «Зарядка»."
+    },
+    "not_supported": {
+      "message": "Эта станция не поддерживает такую настройку по OCPP."
+    },
+    "replug": {
+      "message": "Машина не взяла ток в прошлый раз, и станция не примет новый запуск. Выньте кабель, вставьте снова — и запускайте."
+    }
+  }
+}
